@@ -1,3 +1,7 @@
-body {
-    background-color: skyblue;
+@import "tailwindcss";
+
+._round {
+
+    clip-path: circle(50%);
+
 }
