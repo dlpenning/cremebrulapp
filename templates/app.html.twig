@@ -2,60 +2,47 @@
 
 {% block body %}
 
-    {# Main Navigation #}
-    <nav data-controller="navigation" class="tracking-tight ">
-        {# Top Bar #}
-        <div class="absolute top-0 w-full h-14 bg-amber-200">
-            {# Button #}
-            <button data-action="click->navigation#toggleNavbar" class="cursor-pointer absolute top-0 left-0 h-full aspect-square p-4 text-amber-800">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M2 3.75A.75.75 0 0 1 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75M2 8a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8m0 4.25a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75" clip-rule="evenodd"></path></svg>
-            </button>
-            {# Main bar #}
-            <div class="w-full h-full inline-flex">
-                <a href="{{ path('dashboard') }}" class="mx-auto inline-flex justify-center w-fit h-full p-2 align-center items-center gap-2">
-                    <span class="font-medium text-xl text-amber-800">Crèmebrûlapp</span>
-                    <img class="h-full" src="{{ asset('/img/creme.png') }}" alt="">
+    {# Top Bar #}
+    <header>
+        {# Actual sticked bar #}
+        <div class="absolute top-0 w-full h-16 border-b-1 border-gray-300 bg-white">
+            <div class="flex flex-row h-full px-4">
+                <a href="#" class="h-full flex flex-row items-center justify-center">
+                    <span class="font-bold text-xl sm:text-3xl text-amber-800 leading-6">Cremebrulapp</span>
+                    <div class="p-2 h-full">
+                        <img class="h-full" src="{{ asset('/img/creme.png') }}" alt="">
+                    </div>
+                </a>
+                <div class="flex-1"></div>
+                <a class="block py-2 group" href="#">
+                    <img class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800" src="{{ asset('img/user.jpg') }}" alt="">
                 </a>
             </div>
         </div>
 
-        {# Top Bar spacer #}
-        <div class="h-14 w-full"></div>
-
-        {# Side Menu #}
-        <aside data-navigation-target="sideMenu" class="hidden z-50 absolute top-0 left-0 h-full w-full sm:w-sm bg-amber-800 text-amber-200 sm:shadow">
-
-            {# TOP BAR #}
-            <div class="h-14 w-full  inline-flex">
-                <button data-action="click->navigation#toggleNavbar" class="cursor-pointer h-full aspect-square p-4 text-amber-200">
-                    <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M2 3.75A.75.75 0 0 1 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75M2 8a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8m0 4.25a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75" clip-rule="evenodd"></path></svg>
-                </button>
-
-                <div class="flex-1"></div>
-
-                <div class="h-full inline-flex justify-center align-center gap-2">
-                    <span class="flex flex-col justify-center font-medium text-xl">Welkom, Daan</span>
-                    <a href="#" title="Profile" class="cursor-pointer h-full aspect-square p-2 ">
-                        <img class="h-full aspect-square rounded-full border-3 border-amber-200" src="{{ asset('img/user.jpg') }}" alt="">
-                    </a>
-                </div>
-
-            </div>
-
-            {# CONTENT #}
-            <div class="mt-8 space-y-4 text-3xl font-medium px-8">
-                <a class="w-full block hover:underline" href="#">
-                    Home
-                </a>
-                <a class="w-full block hover:underline" href="#">
-                    Bingo
-                </a>
-            </div>
-        </aside>
-    </nav>
+        {# Pusher element #}
+        <div class="h-16 w-full"></div>
+    </header>
 
     {% block content %}
         Nothing here..
     {% endblock %}
+
+    {{ component('Footer', {
+        links: [
+            component('FooterLink', {
+                icon: 'heroicons:home-16-solid',
+                text: 'Home'
+            }),
+            component('FooterLink', {
+                icon: 'heroicons:presentation-chart-line',
+                text: 'Statistiek'
+            }),
+            component('FooterLink', {
+                icon: 'heroicons:presentation-chart-line',
+                text: 'Statistiek'
+            })
+        ]
+    }) }}
 
 {% endblock %}
