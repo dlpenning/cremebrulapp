@@ -1,0 +1,26 @@
+{% extends 'app.html.twig' %}
+
+{% block content %}
+
+    <div class="mx-auto mt-8 max-w-full sm:max-w-xl px-8 space-y-8">
+
+        {{ component('BreadCrumb', {
+            path: [
+                {href: path('stats'), text: 'Statistiekies'},
+            ]
+        }) }}
+
+        <div>
+            <h1 class="text-3xl font-bold text-center">{{ stat.name }}</h1>
+        </div>
+        <div class="w-full">
+            <p class="text-center text-9xl font-extrabold">0</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xl">
+            <a href="#" class="cursor-pointer text-amber-200 bg-amber-800 hover:bg-amber-700 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full"><twig:ux:icon name="heroicons:minus-16-solid" class="h-16 w-16"/></a>
+            <a href="#" class="cursor-pointer text-amber-200 bg-amber-800 hover:bg-amber-700 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full"><twig:ux:icon name="heroicons:plus-16-solid" class="h-16 w-16"/></a>
+        </div>
+
+    </div>
+
+{% endblock %}

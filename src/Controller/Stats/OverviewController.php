@@ -2,18 +2,20 @@
 
 namespace App\Controller\Stats;
 
+use App\Repository\StatisticRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class OverviewController extends AbstractController
 {
-    #[Route('/stats/overview', name: 'app_stats_overview')]
-    public function index(): JsonResponse
+    #[Route('/stats/', name: 'stats')]
+    public function index(StatisticRepository $statisticRepository): Response
     {
-        return $this->json([
-            'message' => 'Welcome to your new controller!',
-            'path' => 'src/Controller/Stats/OverviewController.php',
-        ]);
+
+        $allStats = $statisticRepository->findAll();
+
+        return $this->render('pages/stats/overview.html.twig', ['active' => 'stats', 'stats' => $allStats]);
     }
 }

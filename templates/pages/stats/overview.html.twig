@@ -1,0 +1,40 @@
+{% extends 'app.html.twig' %}
+
+{% block content %}
+
+    <div class="h-8"></div>
+
+    <div class="mx-auto max-w-full sm:max-w-xl px-8 space-y-8">
+
+        {{ component('BreadCrumb', {
+            path: [
+                {href: path('stats'), text: 'Statistiekies'},
+            ]
+        }) }}
+
+        <div>
+            <h1 class="text-3xl font-bold">Statistiekies</h1>
+        </div>
+        <div>
+            <a href="{{ path('stats.edit') }}" class="text-amber-200 bg-amber-800 hover:bg-amber-700 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center gap-2">
+                <twig:ux:icon name="heroicons:plus-16-solid" class="h-4" />
+                Toevoegen
+            </a>
+        </div>
+        <div class="space-y-3">
+            <p class="text-xl font-bold">Alle Statistieken</p>
+            <div class="divide-y divide-gray-200 border-y border-gray-200">
+
+                {% for stat in stats %}
+                    <a href="{{ path('stats.stat', {stat: stat.id}) }}" class="inline-flex w-full py-3 items-center bg-gray-50 px-6 border-x border-gray-200">
+                        <p>{{ stat.name }}</p>
+                        <p class="flex-1"></p>
+                        <p class="font-bold tracking-tight text-lg">{{ stat.singletonValue }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}

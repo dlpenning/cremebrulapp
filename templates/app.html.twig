@@ -15,7 +15,7 @@
                 </a>
                 <div class="flex-1"></div>
                 <a class="block py-2 group" href="#">
-                    <img class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800" src="{{ asset('img/user.jpg') }}" alt="">
+                    <img class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800 transition transition-all duration-75" src="{{ asset('img/user.jpg') }}" alt="">
                 </a>
             </div>
         </div>
@@ -29,20 +29,33 @@
     {% endblock %}
 
     {{ component('Footer', {
-        links: [
-            component('FooterLink', {
+        items: [
+            {
+                id: 'home',
                 icon: 'heroicons:home-16-solid',
-                text: 'Home'
-            }),
-            component('FooterLink', {
-                icon: 'heroicons:presentation-chart-line',
-                text: 'Statistiek'
-            }),
-            component('FooterLink', {
-                icon: 'heroicons:presentation-chart-line',
-                text: 'Statistiek'
-            })
-        ]
+                text: 'Home',
+                href: path('dashboard')
+            },
+            {
+                id: 'stats',
+                icon: 'heroicons:chart-bar-16-solid',
+                text: 'Statistiekies',
+                href: path('stats')
+            },
+            {
+                id: 'users',
+                icon: 'heroicons:user-16-solid',
+                text: 'Leden',
+                href: '#'
+            },
+            {
+                id: 'menu',
+                icon: 'heroicons:bars-3-16-solid',
+                text: 'Menu',
+                href: '#'
+            }
+        ],
+        active: active
     }) }}
 
 {% endblock %}

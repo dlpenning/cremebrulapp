@@ -8,6 +8,7 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 final class Footer
 {
 
-    /** @var array<string> $links Link Components  */
-    public array $links = [];
+    public array $items = [];
+    public string $active;
+
 }
