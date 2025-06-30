@@ -9,11 +9,12 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class DashboardController extends AbstractController
 {
-    #[Route('/', name: 'dashboard')]
+    #[Route('/app/', name: 'dashboard')]
     public function index(): Response
     {
         return $this->render('pages/dashboard.html.twig', [
             'active' => 'home',
+            'user' => $this->getUser()
         ]);
     }
 }

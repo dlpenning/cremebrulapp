@@ -10,29 +10,46 @@ export default class extends Controller {
 
     static values = {
         incrpath: String,
-        decrpath: String
+        decrpath: String,
+        count: Number,
     }
 
+    static targets = ['value']
+
     async decrease() {
-        // Get the route
+
+        // Pre-update
+        const currentValue = this.countValue;
+        const newValue = currentValue - 1;
+        this.updateValue(newValue)
+
+        // Propper Update
         const path = this.decrpathValue;
 
         const res = await fetch(path, {})
         const json = await res.json();
+    }
 
-        if (json.success) {
-            Turbo.visit(window.location.href, {action: 'replace'})
-        }
+    updateValue(newValue) {
+        console.log('Yes!')
+
+        this.valueTarget.innerHTML = newValue;
+        this.countValue = newValue;
     }
 
     async increase() {
+
+        // Pre-update
+        const currentValue = this.countValue;
+        const newValue = currentValue + 1;
+        this.updateValue(newValue)
+
+
+        // Rewrite propper
         const path = this.incrpathValue;
         const res = await fetch(path, {})
         const json = await res.json();
 
-        if (json.success) {
-            Turbo.visit(window.location.href, {action: 'replace'})
-        }
     }
     initialize() {
         // Called once when the controller is first instantiated (per element)

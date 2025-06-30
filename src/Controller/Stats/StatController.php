@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class StatController extends AbstractController
 {
-    #[Route('/stats/{stat}', name: 'stats.stat')]
+    #[Route('/app/stats/{stat}', name: 'stats.stat')]
     public function index(Statistic $stat): Response
     {
         return $this->render('pages/stats/stat.html.twig', [
@@ -21,7 +21,7 @@ final class StatController extends AbstractController
     }
 
     // Api route
-    #[Route('/stats/{stat}/increment', name: 'stats.stat.increment')]
+    #[Route('/app/stats/{stat}/increment', name: 'stats.stat.increment')]
     public function incrementAjax( Statistic $stat, EntityManagerInterface $manager) : JsonResponse {
 
         $stat->setSingletonValue($stat->getSingletonValue() + 1);
@@ -33,7 +33,7 @@ final class StatController extends AbstractController
         ]);
     }
 
-    #[Route('/stats/{stat}/decrease', name: 'stats.stat.decrease')]
+    #[Route('/app/stats/{stat}/decrease', name: 'stats.stat.decrease')]
     public function decreaseAjax( Statistic $stat, EntityManagerInterface $manager) : JsonResponse {
 
         $stat->setSingletonValue($stat->getSingletonValue() - 1);

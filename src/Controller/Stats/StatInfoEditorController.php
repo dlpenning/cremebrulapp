@@ -15,7 +15,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final class StatInfoEditorController extends AbstractController
 {
-    #[Route('/stat/edit/{stat}', name: 'stats.edit')]
+    #[Route('/app/stat/edit/{stat}', name: 'stats.edit')]
     public function index(Request $request, EntityManagerInterface $manager, ?Statistic $stat = null): Response
     {
 
@@ -38,7 +38,7 @@ final class StatInfoEditorController extends AbstractController
         ]);
     }
 
-    #[Route('/stat/delete/{stat}', name: 'stats.delete')]
+    #[Route('/app/stat/delete/{stat}', name: 'stats.delete')]
     public function delete( Request $req, Statistic $stat, CsrfTokenManagerInterface $csrf, EntityManagerInterface $manager ): Response {
 
         if (!$req->query->has('confirmed_token')) {

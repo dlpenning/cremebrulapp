@@ -10,12 +10,12 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class OverviewController extends AbstractController
 {
-    #[Route('/stats/', name: 'stats')]
+    #[Route('/app/stats/', name: 'stats')]
     public function index(StatisticRepository $statisticRepository): Response
     {
 
         $allStats = $statisticRepository->findAll();
 
-        return $this->render('pages/stats/overview.html.twig', ['active' => 'stats', 'stats' => $allStats]);
+        return $this->render('pages/stats/overview.html.twig', ['active' => 'stats', 'stats' => $allStats, 'user' => $this->getUser()]);
     }
 }

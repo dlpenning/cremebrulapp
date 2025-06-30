@@ -35,10 +35,11 @@ final class ConfirmationController extends AbstractController
             'token' => $token->getValue(),
             'action' => $req->query->get('action'),
             'back_action' => $req->query->get('back_action'),
+            'user' => $this->getUser(),
         ]);
     }
 
-    #[Route('/confirm/handle', name: 'confirm.handle')]
+    #[Route('/app/confirm/handle', name: 'confirm.handle')]
     public function confirmationHandle(Request $req) {
 
         if (!($req->query->has('action') && $req->query->has('token'))) {
