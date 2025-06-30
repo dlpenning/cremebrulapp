@@ -5,6 +5,7 @@ namespace App\Form;
 use App\Entity\Statistic;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -16,8 +17,8 @@ class StatInfoForm extends AbstractType
     {
         $builder
             ->add('name', TextType::class ,['label' => 'Naam'])
+            ->add('singletonValue', NumberType::class, ['label' => 'Waarde'])
             ->add('mode', HiddenType::class ,['data' => 'singleton'])
-            ->add('singletonValue', HiddenType::class ,['data' => 0])
         ;
     }
 

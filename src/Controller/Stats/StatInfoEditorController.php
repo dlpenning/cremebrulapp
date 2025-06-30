@@ -10,6 +10,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final class StatInfoEditorController extends AbstractController
 {
@@ -31,7 +33,30 @@ final class StatInfoEditorController extends AbstractController
         return $this->render('pages/stats/edit.html.twig', [
             'active' => 'stats',
             'form' => $form,
-            'editing' => is_null($stat) ? null : $stat->getName()
+            'editing' => is_null($stat) ? null : $stat->getName(),
+            'stat' => $stat,
         ]);
+    }
+
+    #[Route('/stat/delete/{stat}', name: 'stats.delete')]
+    public function delete( Request $req, Statistic $stat, CsrfTokenManagerInterface $csrf, EntityManagerInterface $manager ): Response {
+
+        if (!$req->query->has('confirmed_token')) {
+            $this->addFlash('error', 'Invalid CSRF token');
+            return $this->redirectToRoute('stats');
+        }
+
+        if (!$csrf->isTokenValid(new CsrfToken('confirmed', $req->query->get('confirmed_token')))) {
+            $this->addFlash('error', 'Invalid CSRF token');
+            return $this->redirectToRoute('stats');
+        }
+
+        $csrf->removeToken('confirmed');
+
+        $manager->remove($stat);
+        $manager->flush();
+
+        return $this->redirectToRoute('stats');
+
     }
 }

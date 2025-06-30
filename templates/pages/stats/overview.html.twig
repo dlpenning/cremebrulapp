@@ -6,12 +6,6 @@
 
     <div class="mx-auto max-w-full sm:max-w-xl px-8 space-y-8">
 
-        {{ component('BreadCrumb', {
-            path: [
-                {href: path('stats'), text: 'Statistiekies'},
-            ]
-        }) }}
-
         <div>
             <h1 class="text-3xl font-bold">Statistiekies</h1>
         </div>
@@ -26,7 +20,7 @@
             <div class="divide-y divide-gray-200 border-y border-gray-200">
 
                 {% for stat in stats %}
-                    <a href="{{ path('stats.stat', {stat: stat.id}) }}" class="inline-flex w-full py-3 items-center bg-gray-50 px-6 border-x border-gray-200">
+                    <a href="{{ path('stats.stat', {stat: stat.id}) }}" class="inline-flex w-full py-3 items-center bg-gray-50 px-6 border-x border-gray-200 focus:ring-4 focus:ring-gray-200">
                         <p>{{ stat.name }}</p>
                         <p class="flex-1"></p>
                         <p class="font-bold tracking-tight text-lg">{{ stat.singletonValue }}</p>

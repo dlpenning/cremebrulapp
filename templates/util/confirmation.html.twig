@@ -1,0 +1,17 @@
+{% extends 'app.html.twig' %}
+
+{% block content %}
+
+<div class="mx-auto mt-8 max-w-full sm:max-w-xl px-8 space-y-8">
+    <h1 class="text-center text-3xl font-bold">Weet je zeker dat je: {{ msg }}?</h1>
+
+    <div class="grid grid-cols-2 gap-2 text-xl mt-16">
+        <a href="{{ back_action }}" class="cursor-pointer border-2 border-amber-800 text-amber-800 hover:bg-amber-800 hover:text-amber-200 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full">No</a>
+        <a href="{{ path('confirm.handle', {
+            action: action|url_encode,
+            token: token
+        }) }}" class="cursor-pointer text-amber-200 bg-amber-800 hover:bg-amber-700 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full">Yes</a>
+    </div>
+</div>
+
+{% endblock %}
