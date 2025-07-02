@@ -22,6 +22,8 @@ class AppFixtures extends Fixture
         $user = new User();
         $user->setUsername('admin');
         $user->setPassword($this->passwordHasher->hashPassword($user, 'admin'));
+        $user->setFirstname('Daan');
+        $user->setLastname('Penning');
 
 
         $file = new File();

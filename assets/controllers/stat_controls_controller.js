@@ -18,6 +18,7 @@ export default class extends Controller {
 
     async decrease() {
 
+        this.lock();
         // Pre-update
         const currentValue = this.countValue;
         const newValue = currentValue - 1;
@@ -28,6 +29,8 @@ export default class extends Controller {
 
         const res = await fetch(path, {})
         const json = await res.json();
+
+        this.unlock()
     }
 
     updateValue(newValue) {
@@ -37,7 +40,36 @@ export default class extends Controller {
         this.countValue = newValue;
     }
 
+    isLocked = 0;
+
+    lock() {
+
+        console.log('Locked');
+        this.isLocked++
+        if (this.isLocked === 1) {
+            window.addEventListener('beforeunload', this.__lock_function);
+        }
+    }
+
+    unlock() {
+
+        console.log('Unlocked');
+
+        this.isLocked--;
+        if (this.isLocked <= 0) {
+            window.removeEventListener('beforeunload', this.__lock_function);
+            this.isLocked = 0;
+        }
+    }
+
+    __lock_function(event) {
+        event.preventDefault();
+        event.returnValue = '';
+    }
+
     async increase() {
+
+        this.lock()
 
         // Pre-update
         const currentValue = this.countValue;
@@ -49,6 +81,8 @@ export default class extends Controller {
         const path = this.incrpathValue;
         const res = await fetch(path, {})
         const json = await res.json();
+
+        this.unlock()
 
     }
     initialize() {

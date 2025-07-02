@@ -1,0 +1,26 @@
+{% extends 'app.html.twig' %}
+
+{% block content %}
+
+    <div class="relative">
+        <a href="{{ path('members') }}" class="block absolute top-5 left-5 w-10 h-10 sm:w-12 sm:h-12 rounded bg-amber-200 text-amber-800"><twig:ux:icon name="heroicons:arrow-left-16-solid" /></a>
+    </div>
+
+
+    <header class="w-full bg-amber-800 text-amber-200 p-8 space-y-8">
+
+        <a href="#" class="block mx-auto w-fit">
+            <img class="aspect-square object-cover rounded-full h-48 ring-4 ring-amber-200" src="{{ path('service.user.pf', { user: user.id }) }}" alt="">
+        </a>
+        <div class="text-center">
+            <h1 class="font-semibold text-3xl">{{ user.firstname }} {{ user.lastname }}</h1>
+            <span class="">"{{ user.username }}"</span>
+        </div>
+
+        {% if is_you %}
+             <twig:Button href="{{ path('members.profile.account', {user: user.id}) }}" text="Edit your profile"/>
+        {% endif %}
+
+    </header>
+
+{% endblock %}

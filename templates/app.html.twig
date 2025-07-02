@@ -8,14 +8,14 @@
         <div class="fixed top-0 w-full h-16 border-b-1 border-gray-300 bg-white">
             <div class="flex flex-row h-full px-4">
                 <a href="{{ path('dashboard') }}" class="h-full flex flex-row items-center justify-center">
-                    <span class="font-bold text-xl sm:text-3xl text-amber-800 leading-6">Cremebrulapp</span>
+                    <span class="font-bold text-xl text-amber-800 leading-6">Cremebrulapp</span>
                     <div class="p-2 h-full">
                         <img class="h-full" src="{{ asset('img/creme.png') }}" alt="">
                     </div>
                 </a>
                 <div class="flex-1"></div>
                 <a class="block py-2 group" href="#">
-                    <img class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800 transition transition-all duration-75" src="{{ path('file', { file: app.user.profilePicture.id }) }}" alt="">
+                    <img class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800 transition transition-all duration-75" src="{{ path('service.user.pf', { user: app.user.id }) }}" alt="">
                 </a>
             </div>
         </div>

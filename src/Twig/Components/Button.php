@@ -5,8 +5,8 @@ namespace App\Twig\Components;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent]
-final class BreadCrumb
+final class Button
 {
-    public array $path = [];
-
+    public string $text;
+    public string $href;
 }

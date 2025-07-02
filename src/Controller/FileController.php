@@ -19,6 +19,10 @@ final class FileController extends AbstractController
     #[Route('/file/{file}', name: 'file')]
     public function index(File $file, KernelInterface $kernel): Response
     {
+        if ($this->getUser() === null && !$file->isPublic()) {
+            throw new BadRequestHttpException('You are not allowed to access this file.');
+        }
+
         $pd = $kernel->getProjectDir();
 
         $path = Path::join($pd, './private/') . '/' . $file->getPath();
