@@ -1,0 +1,30 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Bingo · Cremebrulapp{% endblock %}
+
+{% block subcontent %}
+    <div class="flex flex-row justify-between items-center gap-4">
+        <h1 class="text-3xl font-bold">Bingo</h1>
+        <a href="{{ path('bingo.new') }}" class="text-blue-600 hover:underline font-medium text-right">Nieuwe Bingokaart</a>
+    </div>
+
+    <div class="divide-y divide-gray-200">
+        {% for bingoClass in classes %}
+            <a href="{{ path(bingoClass.draft ? 'bingo.edit' : 'bingo.class', {bingoClass: bingoClass.id}) }}" class="flex items-center gap-4 p-4 hover:shadow-lg hover:outline outline-gray-200">
+                <twig:ux:icon name="heroicons:squares-2x2-16-solid" class="w-8 h-8 shrink-0 text-amber-800" />
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <p class="font-semibold text-gray-900 break-words">{{ bingoClass.name }}</p>
+                        {% if bingoClass.draft %}
+                            <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Concept</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-sm text-gray-500">{{ bingoClass.availableOptions|length }} vakjes</p>
+                </div>
+                <twig:ux:icon name="heroicons:chevron-right-16-solid" class="w-5 h-5 shrink-0 text-gray-500" />
+            </a>
+        {% else %}
+            <p class="py-8 text-gray-500">Er zijn nog geen bingokaarten. Maak de eerste aan!</p>
+        {% endfor %}
+    </div>
+{% endblock %}

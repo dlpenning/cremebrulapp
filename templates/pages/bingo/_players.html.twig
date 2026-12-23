@@ -1,0 +1,22 @@
+<div class="divide-y divide-gray-200">
+    {% for player in players %}
+        <a href="{{ path('bingo.card', {card: player.id}) }}" class="flex items-center gap-3 p-4 hover:shadow-lg hover:outline outline-gray-200">
+            <img class="w-10 h-10 rounded-full shrink-0" src="{{ path('service.user.pf', {user: player.userId}) }}" alt="">
+            <div class="flex-1 min-w-0">
+                <p class="font-semibold text-gray-900 break-words">
+                    {{ player.firstname }} {{ player.lastname }}
+                    {% if player.userId == viewerId %}<span class="text-sm font-normal text-gray-500">(jij)</span>{% endif %}
+                </p>
+            </div>
+            <span class="shrink-0 text-sm font-semibold {{ player.bingoCount > 0 ? 'text-green-700' : 'text-gray-500' }}">
+                {% if player.bingoCount > 0 %}
+                    Bingo{{ player.bingoCount > 1 ? ' x' ~ player.bingoCount : '' }}
+                {% else %}
+                    {{ player.distanceToBingo }} tot Bingo
+                {% endif %}
+            </span>
+        </a>
+    {% else %}
+        <p class="py-4 text-sm text-gray-500">Er zijn nog geen andere spelers met een kaart.</p>
+    {% endfor %}
+</div>

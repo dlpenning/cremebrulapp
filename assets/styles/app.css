@@ -10,3 +10,19 @@ body {
     clip-path: circle(50%);
 }
 
+.bingo-square-text {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    white-space: pre-line;
+}
+
+.bingo-square[aria-pressed="true"] {
+    background-color: var(--color-amber-800);
+    color: var(--color-amber-200);
+}
+
+.bingo-square[aria-pressed="true"] .bingo-square-text {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+

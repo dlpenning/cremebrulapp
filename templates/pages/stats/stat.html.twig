@@ -2,12 +2,15 @@
 
 {% block content %}
 
-    <div data-controller="stat-controls" data-stat-controls-count-value="{{ stat.singletonValue }}" data-stat-controls-incrpath-value="{{ path('stats.stat.increment', {stat: stat.id()}) }}" data-stat-controls-decrpath-value="{{ path('stats.stat.decrease', {stat: stat.id}) }}" class="mx-auto mt-8 max-w-full sm:max-w-xl px-8">
+    <div data-controller="stat-controls"
+         data-stat-controls-pollpath-value="{{ path('stats.stat.value', {stat: stat.id}) }}"
+         data-stat-controls-csrf-value="{{ csrf_token('stat-counter-' ~ stat.id) }}"
+         data-stat-controls-incrpath-value="{{ path('stats.stat.increment', {stat: stat.id}) }}"
+         data-stat-controls-decrpath-value="{{ path('stats.stat.decrease', {stat: stat.id}) }}"
+         data-action="visibilitychange@document->stat-controls#refresh online@window->stat-controls#refresh"
+         class="mx-auto mt-8 max-w-full sm:max-w-xl px-8">
 
-        <a href="{{ path('stats') }}" class="mt-8 h-12 flex flex-row justify-center items-center gap-1 text-lg text-amber-800 hover:text-amber-200 hover:bg-amber-800 font-bold border-1 border-amber-800 rounded-lg shadow focus:ring-4 focus:outline-none focus:ring-amber-800/50">
-            <twig:ux:icon name="heroicons:arrow-left" class="h-full p-2"/>
-            Statistiekies
-        </a>
+        {{ include('components/BackButton.html.twig', {href: path('stats')}) }}
 
         <div class="mt-8">
             <h1  class="text-3xl font-bold text-center">{{ stat.name }}</h1>
@@ -16,14 +19,10 @@
             <p data-stat-controls-target="value" class="text-center text-9xl font-extrabold">{{ stat.singletonValue }}</p>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xl mt-8">
-            <button data-action="click->stat-controls#decrease" class="cursor-pointer border-2 border-amber-800 text-amber-800 hover:bg-amber-800 hover:text-amber-200 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full"><twig:ux:icon name="heroicons:minus-16-solid" class="h-16 w-16"/></button>
-            <button data-action="click->stat-controls#increase" class="cursor-pointer text-amber-200 bg-amber-800 hover:bg-amber-700 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full"><twig:ux:icon name="heroicons:plus-16-solid" class="h-16 w-16"/></button>
+            <button type="button" aria-label="Verlagen" data-stat-controls-target="button" data-action="click->stat-controls#decrease" class="cursor-pointer disabled:opacity-50 disabled:cursor-wait border-2 border-amber-800 text-amber-800 hover:bg-amber-800 hover:text-amber-200 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full"><twig:ux:icon name="heroicons:minus-16-solid" class="h-16 w-16"/></button>
+            <button type="button" aria-label="Verhogen" data-stat-controls-target="button" data-action="click->stat-controls#increase" class="cursor-pointer disabled:opacity-50 disabled:cursor-wait text-amber-200 bg-amber-800 hover:bg-amber-700 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg px-5 py-2 text-center inline-flex items-center justify-center gap-2 w-full"><twig:ux:icon name="heroicons:plus-16-solid" class="h-16 w-16"/></button>
         </div>
-
-        <div class="mt-8 text-lg space-y-2">
-            <a href="#" class="block underline mx-auto w-fit hover:no-underline">Grafiekjes</a>
-            <a href="{{ path('stats.edit', {stat: stat.id}) }}" class="block underline mx-auto w-fit hover:no-underline">Wijzig Statistiek</a>
-        </div>
+        <p data-stat-controls-target="error" role="status" class="mt-2 text-center text-sm text-red-700"></p>
 
     </div>
 

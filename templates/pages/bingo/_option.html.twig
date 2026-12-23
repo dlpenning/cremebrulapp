@@ -1,0 +1,10 @@
+<div class="flex items-start gap-2" data-bingo-editor-target="row">
+    <div class="flex-1 min-w-0">
+        {{ form_label(option.text, null, {label_attr: {class: 'sr-only'}}) }}
+        {{ form_widget(option.text, {attr: {class: 'block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-white text-base focus:ring-blue-500 focus:border-blue-500', placeholder: 'Wat gaat er dit jaar gebeuren?'}}) }}
+        <div class="text-sm text-red-700">{{ form_errors(option.text) }}{{ form_errors(option) }}</div>
+    </div>
+    <button type="button" data-action="bingo-editor#remove" class="p-2 rounded-lg text-gray-500 hover:text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-amber-800 cursor-pointer" aria-label="Gebeurtenis verwijderen">
+        <twig:ux:icon name="heroicons:trash-16-solid" class="w-6 h-6" />
+    </button>
+</div>
