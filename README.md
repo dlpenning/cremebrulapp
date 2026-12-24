@@ -21,3 +21,18 @@ individual permissions). These server permissions cannot be enabled from an
 Configure production settings in `.env.local` (`APP_ENV=prod`, `APP_DEBUG=0`,
 `APP_SECRET` and `DATABASE_URL`) and give PHP write access to `var/`, `private/`
 and the SQLite database directory if applicable.
+
+Database URLs may contain percent-encoded credentials. Only the literal
+`%kernel.project_dir%` placeholder in the default SQLite URL is expanded;
+percent-encoded values are passed unchanged to Doctrine.
+
+With `APP_ENV=dev`, open `/util` to initialize or update the database without
+logging in. Both migration actions require submitting the page's CSRF-protected
+forms. The page, migration endpoint and navigation link are available only in
+`dev`; in production the endpoints return 404. Production migrations can be run
+from the command line with `APP_ENV=prod php bin/console doctrine:migrations:migrate`.
+
+After deploying configuration changes, clear the production cache with
+`APP_ENV=prod APP_DEBUG=0 php bin/console cache:clear` if shell access is available.
+Otherwise, remove the contents of `var/cache/prod/` through the hosting file
+manager before opening the application again.

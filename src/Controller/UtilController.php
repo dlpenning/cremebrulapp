@@ -12,10 +12,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route('/util', name: 'util')]
-#[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
+#[Route('/util', name: 'util', env: 'dev')]
 final class UtilController extends AbstractController
 {
     public function __construct(
