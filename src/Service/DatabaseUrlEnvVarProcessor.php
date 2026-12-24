@@ -15,12 +15,22 @@ final class DatabaseUrlEnvVarProcessor implements EnvVarProcessorInterface
 
     public function getEnv(string $prefix, string $name, \Closure $getEnv): string
     {
+        $url = $getEnv($name);
+
+        if ($prefix === 'database_migrations_path') {
+            $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+
+            return $this->projectDir . (in_array($scheme, ['mysql', 'mysql2', 'pdo-mysql', 'mysqli'], true)
+                ? '/migrations/mysql'
+                : '/migrations');
+        }
+
         // Resolve only the SQLite path placeholder, preserving URL-encoded credentials.
-        return str_replace('%kernel.project_dir%', $this->projectDir, $getEnv($name));
+        return str_replace('%kernel.project_dir%', $this->projectDir, $url);
     }
 
     public static function getProvidedTypes(): array
     {
-        return ['database_url' => 'string'];
+        return ['database_url' => 'string', 'database_migrations_path' => 'string'];
     }
 }
