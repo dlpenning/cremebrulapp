@@ -1,0 +1,15 @@
+DirectoryIndex index.php
+Options -Indexes -MultiViews
+
+RewriteEngine On
+
+# Preserve authorization headers for PHP handlers that do not forward them.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Hide dotfiles, while allowing ACME challenges under .well-known.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
+
+# Serve existing assets directly; send all other requests to Symfony.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]

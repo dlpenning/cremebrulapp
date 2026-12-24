@@ -1,0 +1,10 @@
+# Support shared hosts whose document root is the project directory.
+Options -Indexes -MultiViews
+
+RewriteEngine On
+
+# Let public/.htaccess handle requests already inside the public directory.
+RewriteRule ^public(?:/|$) - [L]
+
+# Only public files may be served, even when a file exists in the project root.
+RewriteRule ^(.*)$ public/$1 [L]
