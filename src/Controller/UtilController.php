@@ -29,19 +29,34 @@ final class UtilController extends AbstractController
     public function index(Request $request): Response
     {
         $versions = [];
+        $available = [];
+        $executed = null;
         $error = null;
 
         try {
-            $executed = $this->migrations->getMetadataStorage()->getExecutedMigrations();
-            foreach ($this->migrations->getMigrationPlanCalculator()->getMigrations()->getItems() as $migration) {
-                $versions[] = [
-                    'version' => (string) $migration->getVersion(),
-                    'executed' => $executed->hasMigration($migration->getVersion()),
-                ];
+            $available = $this->migrations->getMigrationPlanCalculator()->getMigrations()->getItems();
+            if ($available === []) {
+                $error = 'Geen migratiebestanden gevonden. Upload de volledige map migrations/ met alle Version*.php-bestanden naar de projectmap op de server.';
             }
         } catch (\Throwable $exception) {
-            $this->logger->error('Could not read migration status.', ['exception' => $exception]);
-            $error = 'De migratiestatus kon niet worden opgehaald. Probeer de migratieopslag te synchroniseren. Bekijk bij aanhoudende problemen de serverlogs.';
+            $this->logger->error('Could not discover migration files.', ['exception' => $exception]);
+            $error = 'De migratiebestanden konden niet worden geladen. Controleer de map migrations/ en de serverlogs.';
+        }
+
+        if ($available !== []) {
+            try {
+                $executed = $this->migrations->getMetadataStorage()->getExecutedMigrations();
+            } catch (\Throwable $exception) {
+                $this->logger->error('Could not read migration status.', ['exception' => $exception]);
+                $error = 'De migratiestatus kon niet worden opgehaald. Controleer DATABASE_URL en probeer de migratieopslag te synchroniseren. Bekijk bij aanhoudende problemen de serverlogs.';
+            }
+        }
+
+        foreach ($available as $migration) {
+            $versions[] = [
+                'version' => (string) $migration->getVersion(),
+                'executed' => $executed?->hasMigration($migration->getVersion()),
+            ];
         }
 
         $response = $this->render('pages/util/index.html.twig', [
@@ -76,6 +91,8 @@ final class UtilController extends AbstractController
         try {
             if (!flock($lock, LOCK_EX | LOCK_NB)) {
                 $result = ['success' => false, 'message' => 'Er wordt al een migratieactie uitgevoerd. Probeer het later opnieuw.'];
+            } elseif ($action === 'migrate' && count($this->migrations->getMigrationPlanCalculator()->getMigrations()) === 0) {
+                $result = ['success' => false, 'message' => 'Geen migratiebestanden gevonden. Upload eerst de volledige map migrations/ met alle Version*.php-bestanden naar de projectmap op de server.'];
             } else {
                 $this->migrations->getMetadataStorage()->ensureInitialized();
                 $message = 'De migratieopslag is gesynchroniseerd.';

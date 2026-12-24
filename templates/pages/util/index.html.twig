@@ -10,18 +10,20 @@
     <section class="space-y-4 pb-24" aria-labelledby="migrations-title">
         <h2 id="migrations-title" class="text-xl font-bold">Databasemigraties</h2>
         <p>Voer na een update de openstaande migraties uit om de database bij te werken. Maak vooraf een back-up van de database.</p>
+        <p>Bij een nieuwe installatie moeten alle migraties openstaan. Upload ook de volledige map <code>migrations/</code> en gebruik een lege database. Kopieer de lokale SQLite-database uit <code>var/</code> niet mee.</p>
 
         {% if error %}
             <p role="alert" class="p-4 rounded bg-red-100 text-red-800">{{ error }}</p>
-        {% else %}
+        {% endif %}
+
+        {% if versions %}
+            <p>{{ versions|length }} migratiebestanden gevonden.</p>
             <ul class="space-y-2">
                 {% for migration in versions %}
                     <li class="p-3 rounded bg-amber-50 break-words">
                         <span class="font-mono text-sm">{{ migration.version }}</span>
-                        <span class="block text-sm {{ migration.executed ? 'text-green-800' : 'text-amber-800' }}">{{ migration.executed ? 'Uitgevoerd' : 'Openstaand' }}</span>
+                        <span class="block text-sm {{ migration.executed ? 'text-green-800' : 'text-amber-800' }}">{{ migration.executed is null ? 'Status onbekend' : (migration.executed ? 'Uitgevoerd' : 'Openstaand') }}</span>
                     </li>
-                {% else %}
-                    <li>Er zijn geen migraties beschikbaar.</li>
                 {% endfor %}
             </ul>
         {% endif %}
