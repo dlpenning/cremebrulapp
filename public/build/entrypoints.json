@@ -1,0 +1,14 @@
+{
+  "entrypoints": {
+    "app": {
+      "js": [
+        "/build/runtime.1271c8b2.js",
+        "/build/726.90c67e13.js",
+        "/build/app.47e5ff21.js"
+      ],
+      "css": [
+        "/build/app.30f8271d.css"
+      ]
+    }
+  }
+}

@@ -102,6 +102,7 @@ development seed data; fixture loading normally purges existing data.
 
 ## Working conventions
 
+- Do not modify `README.md`. The user retains full control over that file.
 - Follow the existing Symfony, Twig component and Stimulus patterns when adding
   features. Keep Tailwind utility classes in templates and browser behavior in
   Stimulus controllers.
