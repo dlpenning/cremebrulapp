@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\BingoCard;
 use App\Entity\BingoClass;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -15,6 +16,20 @@ class BingoCardRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, BingoCard::class);
+    }
+
+    /** @return list<BingoCard> */
+    public function findForUser(User $user): array
+    {
+        return $this->createQueryBuilder('c')
+            ->addSelect('b')
+            ->innerJoin('c.bingoClass', 'b')
+            ->andWhere('c.user = :user')
+            ->setParameter('user', $user)
+            ->orderBy('LOWER(b.name)', 'ASC')
+            ->addOrderBy('c.id', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 
     /** @return list<array{id: int, bingoCount: int, distanceToBingo: int, userId: int, firstname: string, lastname: string}> */

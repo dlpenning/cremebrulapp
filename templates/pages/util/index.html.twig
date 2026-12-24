@@ -1,0 +1,40 @@
+{% extends 'layout.html.twig' %}
+
+{% block subcontent %}
+    <h1 class="text-2xl font-bold text-amber-800">Onderhoud</h1>
+
+    {% if result %}
+        <p role="status" class="p-4 rounded {{ result.success ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">{{ result.message }}</p>
+    {% endif %}
+
+    <section class="space-y-4 pb-24" aria-labelledby="migrations-title">
+        <h2 id="migrations-title" class="text-xl font-bold">Databasemigraties</h2>
+        <p>Voer na een update de openstaande migraties uit om de database bij te werken. Maak vooraf een back-up van de database.</p>
+
+        {% if error %}
+            <p role="alert" class="p-4 rounded bg-red-100 text-red-800">{{ error }}</p>
+        {% else %}
+            <ul class="space-y-2">
+                {% for migration in versions %}
+                    <li class="p-3 rounded bg-amber-50 break-words">
+                        <span class="font-mono text-sm">{{ migration.version }}</span>
+                        <span class="block text-sm {{ migration.executed ? 'text-green-800' : 'text-amber-800' }}">{{ migration.executed ? 'Uitgevoerd' : 'Openstaand' }}</span>
+                    </li>
+                {% else %}
+                    <li>Er zijn geen migraties beschikbaar.</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form action="{{ path('util.migrations') }}" method="post" data-turbo="false">
+            <input type="hidden" name="_token" value="{{ csrf_token('util_migrations') }}">
+            <button type="submit" name="action" value="migrate" class="py-2 px-4 bg-amber-200 text-amber-800 rounded focus:ring-4 ring-amber-200/50">Openstaande migraties uitvoeren</button>
+        </form>
+
+        <p class="text-sm text-gray-600">Problemen met de migratieopslag? Synchroniseer de tabel waarin uitgevoerde migraties worden bijgehouden.</p>
+        <form action="{{ path('util.migrations') }}" method="post" data-turbo="false">
+            <input type="hidden" name="_token" value="{{ csrf_token('util_migrations') }}">
+            <button type="submit" name="action" value="sync_metadata" class="py-2 px-4 bg-amber-200 text-amber-800 rounded focus:ring-4 ring-amber-200/50">Migratieopslag synchroniseren</button>
+        </form>
+    </section>
+{% endblock %}

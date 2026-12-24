@@ -2,19 +2,22 @@
 
 namespace App\Controller;
 
+use App\Entity\User;
+use App\Repository\BingoCardRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 final class DashboardController extends AbstractController
 {
     #[Route('/app/', name: 'dashboard')]
-    public function index(): Response
+    public function index(BingoCardRepository $cards, #[CurrentUser] User $user): Response
     {
         return $this->render('pages/dashboard.html.twig', [
             'active' => 'home',
-            'user' => $this->getUser()
+            'user' => $user,
+            'cards' => $cards->findForUser($user),
         ]);
     }
 }

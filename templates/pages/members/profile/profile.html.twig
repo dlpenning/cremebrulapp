@@ -23,4 +23,9 @@
 
     </header>
 
+    <section class="mx-auto mt-8 max-w-full sm:max-w-xl px-8 space-y-4" aria-labelledby="profile-bingo-title">
+        <h2 id="profile-bingo-title" class="text-xl font-bold">Bingo Kaarten</h2>
+        {{ include('pages/bingo/_cards.html.twig', {cards: cards, is_you: is_you}, with_context: false) }}
+    </section>
+
 {% endblock %}

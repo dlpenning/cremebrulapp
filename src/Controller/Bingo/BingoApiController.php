@@ -82,7 +82,7 @@ final class BingoApiController extends AbstractController
             'bingoCount' => (int) $score['bingo_count'],
             'distanceToBingo' => (int) $score['distance_to_bingo'],
             'playersHtml' => $this->renderView('pages/bingo/_players.html.twig', [
-                'players' => $cards->findRankedForClass($card->getBingoClass(), $card),
+                'players' => $cards->findRankedForClass($card->getBingoClass(), null),
                 'viewerId' => $user->getId(),
             ]),
         ];

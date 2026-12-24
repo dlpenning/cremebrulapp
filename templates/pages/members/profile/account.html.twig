@@ -4,7 +4,7 @@
     {{ include('components/BackButton.html.twig', {href: user ? path('members.profile', {user: user.id}) : path('members')}) }}
 
     <div>
-        <h1 class="text-3xl font-bold">{{ user == null ? 'Nieuw Lid' : 'Account settings for \'' ~ user.username ~ '\'' }}</h1>
+        <h1 class="text-3xl font-bold">{{ user == null ? 'Nieuw Lid' : 'Accountinstellingen voor ' ~ user.username }}</h1>
     </div>
 
     <div>
@@ -21,6 +21,27 @@
 
         <div class="mt-8 border border-gray-200 rounded-lg p-5 space-y-6">
 
+            <div data-controller="profile-picture" data-action="turbo:before-cache@document->profile-picture#reset" class="space-y-4">
+                <img
+                    src="{{ user ? path('service.user.pf', {user: user.id}) : asset('img/default_user.jpg') }}"
+                    alt="Profielfoto"
+                    class="h-32 w-32 rounded-full object-cover ring-4 ring-amber-200"
+                    data-profile-picture-target="preview"
+                    data-action="error->profile-picture#restorePreview"
+                >
+                <div>
+                    {{ form_label(form.profilePicture, null, {label_attr: {class: 'block mb-2 font-medium'}}) }}
+                    {{ form_widget(form.profilePicture, {attr: {
+                        class: 'block w-full text-sm file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-amber-800 file:px-5 file:py-3 file:font-medium file:text-amber-200 hover:file:bg-amber-700',
+                        'data-profile-picture-target': 'input',
+                        'data-action': 'change->profile-picture#updatePreview',
+                        'aria-describedby': form.profilePicture.vars.id ~ '_help'
+                    }}) }}
+                    <p id="{{ form.profilePicture.vars.id }}_help" class="mt-2 text-sm text-gray-500">JPG, PNG, GIF of WebP, maximaal 5 MB. Je profielfoto is alleen zichtbaar voor ingelogde leden.</p>
+                    <div class="mt-2 text-red-600">{{ form_errors(form.profilePicture) }}</div>
+                </div>
+            </div>
+
             <div class="flex flex-row gap-4">
                 <div class="flex-1">
                     <twig:Form:TextField :view="form.firstname" />
@@ -34,6 +55,9 @@
         </div>
 
         <div class="mt-8 border border-gray-200 rounded-lg p-5 space-y-6">
+            {% if user %}
+                <p class="text-sm text-gray-500">Laat het wachtwoord leeg om je huidige wachtwoord te behouden.</p>
+            {% endif %}
             <div>
                 <twig:Form:RepeatedField :view="form.password" />
             </div>

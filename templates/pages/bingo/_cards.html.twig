@@ -1,0 +1,25 @@
+<div class="divide-y divide-gray-200">
+    {% for card in cards %}
+        <a href="{{ path('bingo.card', {card: card.id}) }}" class="flex items-center gap-4 p-4 hover:shadow-lg hover:outline outline-gray-200">
+            <twig:ux:icon name="heroicons:squares-2x2-16-solid" class="w-8 h-8 shrink-0 text-amber-800" />
+            <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <p class="font-semibold text-gray-900 break-words">{{ card.bingoClass.name }}</p>
+                    {% if card.bingoClass.draft %}
+                        <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Concept</span>
+                    {% endif %}
+                </div>
+            </div>
+            <span class="shrink-0 text-sm font-semibold {{ card.bingoCount > 0 ? 'text-green-700' : 'text-gray-500' }}">
+                {% if card.bingoCount > 0 %}
+                    Bingo{{ card.bingoCount > 1 ? ' x' ~ card.bingoCount : '' }}
+                {% else %}
+                    {{ card.distanceToBingo }} tot Bingo
+                {% endif %}
+            </span>
+            <twig:ux:icon name="heroicons:chevron-right-16-solid" class="w-5 h-5 shrink-0 text-gray-500" />
+        </a>
+    {% else %}
+        <p class="py-8 text-gray-500">{{ is_you ? 'Je hebt nog geen bingokaarten.' : 'Deze gebruiker heeft nog geen bingokaarten.' }}</p>
+    {% endfor %}
+</div>

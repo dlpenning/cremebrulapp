@@ -45,8 +45,8 @@ Encore
     // .enableBuildNotifications()
 
     .enableSourceMaps(!Encore.isProduction())
-    // enables hashed filenames (e.g. app.abc123.css)
-    .enableVersioning(Encore.isProduction())
+    // Refresh cached assets after local builds too, while keeping dev-server URLs stable.
+    .enableVersioning(!Encore.isDevServer())
 
     // configure Babel
     // .configureBabel((config) => {

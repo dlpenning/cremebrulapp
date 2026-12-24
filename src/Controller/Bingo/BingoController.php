@@ -75,7 +75,7 @@ final class BingoController extends AbstractController
             'bingoClass' => $bingoClass,
             'card' => $card,
             'ownCard' => $cards->findOneBy(['bingoClass' => $bingoClass, 'user' => $user]),
-            'players' => $cards->findRankedForClass($bingoClass, $card),
+            'players' => $cards->findRankedForClass($bingoClass, null),
         ]);
     }
 

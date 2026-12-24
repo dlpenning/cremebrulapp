@@ -14,7 +14,8 @@
                     </div>
                 </a>
                 <div class="flex-1"></div>
-                <a class="block py-2 group" href="#">
+                <a class="self-center mr-4 text-sm text-amber-800 underline" href="{{ path('util') }}">Onderhoud</a>
+                <a class="block py-2 group" href="{{ path('members.profile', {user: app.user.id}) }}">
                     <img class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800 transition transition-all duration-75" src="{{ path('service.user.pf', { user: app.user.id }) }}" alt="">
                 </a>
             </div>
@@ -49,16 +50,16 @@
                 href: path('stats')
             },
             {
-                id: 'members',
-                icon: 'heroicons:user-16-solid',
-                text: 'Leden',
-                href: path('members')
-            },
-            {
                 id: 'bingo',
                 icon: 'heroicons:squares-2x2-16-solid',
                 text: 'Bingo',
                 href: path('bingo')
+            },
+            {
+                id: 'members',
+                icon: 'heroicons:user-16-solid',
+                text: 'Leden',
+                href: path('members')
             }
         ],
         active: active
