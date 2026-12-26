@@ -18,7 +18,7 @@ final class ProfileController extends AbstractController
         $isYourself = $user->getId() === $this->getUser()->getId();
 
         return $this->render('pages/members/profile/profile.html.twig', [
-            'active' => $isYourself ? 'profile' : 'members',
+            'active' => $isYourself && !$fromMembers ? 'profile' : 'members',
             'user' => $user,
             'is_you' => $isYourself,
             'fromMembers' => $fromMembers,
