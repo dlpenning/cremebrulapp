@@ -13,7 +13,7 @@
             {{ encore_entry_script_tags('app') }}
         {% endblock %}
     </head>
-    <body data-turbo="false">
+    <body data-turbo="false" data-controller="page-loading" data-action="beforeunload@window->page-loading#show pageshow@window->page-loading#hide">
         {% block body %}{% endblock %}
     </body>
 </html>

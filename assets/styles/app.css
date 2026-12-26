@@ -6,6 +6,15 @@ body {
     font-family: 'Nunito Sans', sans-serif;
 }
 
+body.page-loading::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: rgb(107 114 128 / 40%);
+    cursor: wait;
+}
+
 ._round {
     clip-path: circle(50%);
 }
