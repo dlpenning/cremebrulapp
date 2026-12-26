@@ -21,8 +21,14 @@ class UserForm extends AbstractType
                 'invalid_message' => 'De velden moeten overeen komen!',
                 'required' => $options['is_new'],
                 'constraints' => $options['is_new'] ? [new Assert\NotBlank(message: 'Vul een wachtwoord in.')] : [],
-                'first_options'  => ['label' => 'Wachtwoord'],
-                'second_options' => ['label' => 'Herhaal Wachtwoord'],
+                'first_options' => [
+                    'label' => $options['is_new'] ? 'Wachtwoord' : 'Nieuw wachtwoord',
+                    'attr' => ['autocomplete' => 'new-password'],
+                ],
+                'second_options' => [
+                    'label' => $options['is_new'] ? 'Herhaal Wachtwoord' : 'Herhaal nieuw wachtwoord',
+                    'attr' => ['autocomplete' => 'new-password'],
+                ],
 
             ])
             ->add('firstname', TextType::class, [
@@ -64,6 +70,15 @@ class UserForm extends AbstractType
                 ],
             ])
         ;
+
+        if (!$options['is_new']) {
+            $builder->add('currentPassword', PasswordType::class, [
+                'label' => 'Huidig wachtwoord',
+                'mapped' => false,
+                'required' => false,
+                'attr' => ['autocomplete' => 'current-password'],
+            ]);
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void

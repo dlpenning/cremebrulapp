@@ -2,17 +2,16 @@
 
 namespace App\Controller\Members\Profile;
 
-use App\Entity\File;
 use App\Entity\User;
 use App\Form\UserForm;
 use App\Repository\UserRepository;
+use App\Service\ProfilePictureStorage;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -26,7 +25,7 @@ final class AccountController extends AbstractController
         EntityManagerInterface $manager,
         UserRepository $users,
         Request $request,
-        KernelInterface $kernel,
+        ProfilePictureStorage $pictures,
         ?User $user = null,
     ): Response {
         if ($user === null && $request->attributes->get('user') !== null) {
@@ -47,62 +46,48 @@ final class AccountController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $raw = $form->getData();
+
+            if ($user !== null && $raw['password'] !== null && $raw['password'] !== '') {
+                $currentPassword = $form->get('currentPassword')->getData() ?? '';
+                if (!$passwordHasher->isPasswordValid($user, $currentPassword)) {
+                    $form->get('currentPassword')->addError(new FormError('Het huidige wachtwoord is onjuist.'));
+                }
+            }
+
             $existingUser = $users->findOneBy(['username' => $raw['username']]);
 
             if ($existingUser !== null && $existingUser->getId() !== $user?->getId()) {
                 $form->get('username')->addError(new FormError('Deze gebruikersnaam is al in gebruik.'));
             }
 
-            $upload = $form->get('profilePicture')->getData();
-            $uploadedFile = null;
-            $picture = null;
-
-            if ($form->isValid() && $upload !== null) {
-                $relativePath = 'profile-pictures/' . bin2hex(random_bytes(16)) . '.' . $upload->guessExtension();
-
-                try {
-                    $uploadedFile = $upload->move(
-                        $kernel->getProjectDir() . '/private/profile-pictures',
-                        basename($relativePath),
-                    );
-                    $picture = (new File())
-                        ->setPath($relativePath)
-                        ->setPublic(false);
-                } catch (FileException) {
-                    $form->get('profilePicture')->addError(new FormError('De profielfoto kon niet worden opgeslagen. Probeer het opnieuw.'));
-                }
-            }
-
             if ($form->isValid()) {
-                $user ??= new User();
-
-                try {
+                $account = $user ?? new User();
+                $saveAccount = function () use ($account, $raw, $passwordHasher, $manager): void {
                     if ($raw['password'] !== null && $raw['password'] !== '') {
-                        $user->setPassword($passwordHasher->hashPassword($user, $raw['password']));
+                        $account->setPassword($passwordHasher->hashPassword($account, $raw['password']));
                     }
 
-                    $user->setUsername($raw['username']);
-                    $user->setFirstname($raw['firstname']);
-                    $user->setLastname($raw['lastname']);
+                    $account->setUsername($raw['username']);
+                    $account->setFirstname($raw['firstname']);
+                    $account->setLastname($raw['lastname']);
+                    $manager->persist($account);
+                };
 
-                    if ($picture !== null) {
-                        $user->setProfilePicture($picture);
-                        $this->getUser()->addUpload($picture);
-                        $manager->persist($picture);
+                $upload = $form->get('profilePicture')->getData();
+                if ($upload !== null) {
+                    try {
+                        $pictures->replace($account, $this->getUser(), $upload, $saveAccount);
+                    } catch (FileException $exception) {
+                        $form->get('profilePicture')->addError(new FormError($exception->getMessage()));
                     }
-
-                    $manager->persist($user);
+                } else {
+                    $saveAccount();
                     $manager->flush();
-                } catch (\Throwable $exception) {
-                    // A failed save must not leave the new upload on disk.
-                    if ($uploadedFile !== null) {
-                        unlink($uploadedFile->getPathname());
-                    }
-
-                    throw $exception;
                 }
 
-                return $this->redirectToRoute('members', status: Response::HTTP_SEE_OTHER);
+                if ($form->isValid()) {
+                    return $this->redirectToRoute('members', status: Response::HTTP_SEE_OTHER);
+                }
             }
         }
 

@@ -18,7 +18,10 @@
         </div>
 
         {% if is_you %}
-             <twig:Button href="{{ path('members.profile.account', {user: user.id}) }}" text="Edit your profile"/>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <twig:Button href="{{ path('members.profile.account', {user: user.id}) }}" text="Edit your profile"/>
+                <twig:Button href="{{ path('app_logout') }}" text="Uitloggen"/>
+            </div>
         {% endif %}
 
     </header>

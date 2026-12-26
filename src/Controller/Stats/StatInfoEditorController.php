@@ -6,12 +6,9 @@ use App\Entity\Statistic;
 use App\Form\StatInfoForm;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final class StatInfoEditorController extends AbstractController
 {
@@ -38,25 +35,31 @@ final class StatInfoEditorController extends AbstractController
         ]);
     }
 
-    #[Route('/app/stat/delete/{stat}', name: 'stats.delete')]
-    public function delete( Request $req, Statistic $stat, CsrfTokenManagerInterface $csrf, EntityManagerInterface $manager ): Response {
+    #[Route('/app/stat/delete/{stat}/confirm', name: 'stats.delete.confirm', requirements: ['stat' => '\d+'], methods: ['GET'])]
+    public function confirmDelete(Statistic $stat): Response
+    {
+        $response = $this->render('util/confirmation.html.twig', [
+            'active' => 'stats',
+            'msg' => 'Statistiek ' . $stat->getName() . ' wilt verwijderen',
+            'action' => $this->generateUrl('stats.delete', ['stat' => $stat->getId()]),
+            'back_action' => $this->generateUrl('stats.stat', ['stat' => $stat->getId()]),
+            'csrf_token_id' => 'delete-statistic-' . $stat->getId(),
+        ]);
+        $response->headers->set('Cache-Control', 'no-store, private');
 
-        if (!$req->query->has('confirmed_token')) {
-            $this->addFlash('error', 'Invalid CSRF token');
-            return $this->redirectToRoute('stats');
+        return $response;
+    }
+
+    #[Route('/app/stat/delete/{stat}', name: 'stats.delete', requirements: ['stat' => '\d+'], methods: ['POST'])]
+    public function delete(Request $request, Statistic $stat, EntityManagerInterface $manager): Response
+    {
+        if (!$this->isCsrfTokenValid('delete-statistic-' . $stat->getId(), $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Ongeldig formulier.');
         }
-
-        if (!$csrf->isTokenValid(new CsrfToken('confirmed', $req->query->get('confirmed_token')))) {
-            $this->addFlash('error', 'Invalid CSRF token');
-            return $this->redirectToRoute('stats');
-        }
-
-        $csrf->removeToken('confirmed');
 
         $manager->remove($stat);
         $manager->flush();
 
-        return $this->redirectToRoute('stats');
-
+        return $this->redirectToRoute('stats', status: Response::HTTP_SEE_OTHER);
     }
 }

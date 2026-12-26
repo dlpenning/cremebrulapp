@@ -37,7 +37,10 @@
                         'data-action': 'change->profile-picture#updatePreview',
                         'aria-describedby': form.profilePicture.vars.id ~ '_help'
                     }}) }}
-                    <p id="{{ form.profilePicture.vars.id }}_help" class="mt-2 text-sm text-gray-500">JPG, PNG, GIF of WebP, maximaal 5 MB. Je profielfoto is alleen zichtbaar voor ingelogde leden.</p>
+                    <p id="{{ form.profilePicture.vars.id }}_help" class="mt-2 text-sm text-gray-500">
+                        JPG, PNG, GIF of WebP, maximaal 5 MB per foto. Je hebt 20 MB opslagruimte voor alle profielfoto’s die je uploadt en kunt maximaal 5 keer per uur uploaden.
+                        Ongebruikte profielfoto’s worden automatisch opgeruimd. Je profielfoto is alleen zichtbaar voor ingelogde leden.
+                    </p>
                     <div class="mt-2 text-red-600">{{ form_errors(form.profilePicture) }}</div>
                 </div>
             </div>
@@ -56,7 +59,10 @@
 
         <div class="mt-8 border border-gray-200 rounded-lg p-5 space-y-6">
             {% if user %}
-                <p class="text-sm text-gray-500">Laat het wachtwoord leeg om je huidige wachtwoord te behouden.</p>
+                <p class="text-sm text-gray-500">Laat het nieuwe wachtwoord leeg om je huidige wachtwoord te behouden. Vul je huidige wachtwoord in als je het wilt wijzigen.</p>
+                <div>
+                    <twig:Form:TextField :view="form.currentPassword" />
+                </div>
             {% endif %}
             <div>
                 <twig:Form:RepeatedField :view="form.password" />

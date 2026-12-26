@@ -17,8 +17,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 #[Route('/app/bingo')]
@@ -45,16 +43,27 @@ final class BingoController extends AbstractController
         return $this->editor($bingoClass, $request, $em);
     }
 
-    #[Route('/{bingoClass}/delete', name: 'bingo.delete', requirements: ['bingoClass' => '\d+'], methods: ['GET'])]
-    public function delete(BingoClass $bingoClass, Request $request, CsrfTokenManagerInterface $csrf, EntityManagerInterface $em): Response
+    #[Route('/{bingoClass}/delete/confirm', name: 'bingo.delete.confirm', requirements: ['bingoClass' => '\d+'], methods: ['GET'])]
+    public function confirmDelete(BingoClass $bingoClass): Response
     {
-        if (!$csrf->isTokenValid(new CsrfToken('confirmed', $request->query->get('confirmed_token')))) {
-            $this->addFlash('error', 'Invalid CSRF token');
+        $response = $this->render('util/confirmation.html.twig', [
+            'active' => 'bingo',
+            'msg' => 'Bingokaart ' . $bingoClass->getName() . ' en alle gegenereerde kaarten wilt verwijderen',
+            'action' => $this->generateUrl('bingo.delete', ['bingoClass' => $bingoClass->getId()]),
+            'back_action' => $this->generateUrl('bingo.edit', ['bingoClass' => $bingoClass->getId()]),
+            'csrf_token_id' => 'delete-bingo-' . $bingoClass->getId(),
+        ]);
+        $response->headers->set('Cache-Control', 'no-store, private');
 
-            return $this->redirectToRoute('bingo');
+        return $response;
+    }
+
+    #[Route('/{bingoClass}/delete', name: 'bingo.delete', requirements: ['bingoClass' => '\d+'], methods: ['POST'])]
+    public function delete(BingoClass $bingoClass, Request $request, EntityManagerInterface $em): Response
+    {
+        if (!$this->isCsrfTokenValid('delete-bingo-' . $bingoClass->getId(), $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Ongeldig formulier.');
         }
-
-        $csrf->removeToken('confirmed');
 
         $em->remove($bingoClass);
         $em->flush();
