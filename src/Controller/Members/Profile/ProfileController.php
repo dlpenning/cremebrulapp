@@ -10,7 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ProfileController extends AbstractController
 {
-    #[Route('/members/profile/{user}', name: 'members.profile')]
+    #[Route('/app/members/profile/{user}', name: 'members.profile')]
     public function index(User $user, BingoCardRepository $cards): Response
     {
 
