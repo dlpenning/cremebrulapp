@@ -1,9 +1,9 @@
 {
-  "build/app.css": "/build/app.3161d104.css",
-  "build/app.js": "/build/app.6d43bf37.js",
-  "build/runtime.js": "/build/runtime.e767c2a9.js",
-  "build/assets_controllers_csrf_protection_controller_js.9ef21e0a.js": "/build/assets_controllers_csrf_protection_controller_js.9ef21e0a.js",
-  "build/assets_controllers_stat_controls_controller_js.cc92076b.js": "/build/assets_controllers_stat_controls_controller_js.cc92076b.js",
-  "build/vendors-node_modules_hotwired_turbo_dist_turbo_es2017-esm_js-node_modules_symfony_stimulus-br-8925d0.5afd2f28.js": "/build/vendors-node_modules_hotwired_turbo_dist_turbo_es2017-esm_js-node_modules_symfony_stimulus-br-8925d0.5afd2f28.js",
-  "build/vendors-node_modules_core-js_modules_es_array-buffer_constructor_js-node_modules_core-js_modu-97585a.daddac21.js": "/build/vendors-node_modules_core-js_modules_es_array-buffer_constructor_js-node_modules_core-js_modu-97585a.daddac21.js"
+  "build/app.css": "/build/app.a8294afe.css",
+  "build/app.js": "/build/app.0e456915.js",
+  "build/runtime.js": "/build/runtime.1271c8b2.js",
+  "build/436.11fa2c66.js": "/build/436.11fa2c66.js",
+  "build/867.38e32b49.js": "/build/867.38e32b49.js",
+  "build/726.90c67e13.js": "/build/726.90c67e13.js",
+  "build/636.abcfdff3.js": "/build/636.abcfdff3.js"
 }
