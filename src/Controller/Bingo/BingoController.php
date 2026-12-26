@@ -17,6 +17,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 #[Route('/app/bingo')]
@@ -41,6 +43,23 @@ final class BingoController extends AbstractController
     public function edit(BingoClass $bingoClass, Request $request, EntityManagerInterface $em): Response
     {
         return $this->editor($bingoClass, $request, $em);
+    }
+
+    #[Route('/{bingoClass}/delete', name: 'bingo.delete', requirements: ['bingoClass' => '\d+'], methods: ['GET'])]
+    public function delete(BingoClass $bingoClass, Request $request, CsrfTokenManagerInterface $csrf, EntityManagerInterface $em): Response
+    {
+        if (!$csrf->isTokenValid(new CsrfToken('confirmed', $request->query->get('confirmed_token')))) {
+            $this->addFlash('error', 'Invalid CSRF token');
+
+            return $this->redirectToRoute('bingo');
+        }
+
+        $csrf->removeToken('confirmed');
+
+        $em->remove($bingoClass);
+        $em->flush();
+
+        return $this->redirectToRoute('bingo', status: Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/{bingoClass}', name: 'bingo.class', requirements: ['bingoClass' => '\d+'], methods: ['GET'])]
