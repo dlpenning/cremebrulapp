@@ -8,7 +8,7 @@
 
     <div class="divide-y divide-gray-200">
         {% for user in users %}
-            <a href="{{ path('members.profile', {user: user.id, withBack: true}) }}" class="flex items-center p-4 hover:shadow-lg hover:outline outline-gray-200">
+            <a href="{{ path('members.profile', {user: user.id, fromMembers: true}) }}" class="flex items-center p-4 hover:shadow-lg hover:outline outline-gray-200">
                 <div class="shrink-0">
                     <img class="w-10 h-10 rounded-full" src="{{ path('service.user.pf', {user: user.id, v: user.profilePicture ? user.profilePicture.id : 'default'}) }}" alt="Profile Picture">
                 </div>

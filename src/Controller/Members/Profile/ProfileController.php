@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ProfileController extends AbstractController
 {
     #[Route('/app/members/profile/{user}', name: 'members.profile')]
-    public function index(User $user, BingoCardRepository $cards, #[MapQueryParameter] ?bool $withBack): Response
+    public function index(User $user, BingoCardRepository $cards, #[MapQueryParameter] ?bool $fromMembers): Response
     {
 
         $isYourself = $user->getId() === $this->getUser()->getId();
@@ -21,7 +21,7 @@ final class ProfileController extends AbstractController
             'active' => $isYourself ? 'profile' : 'members',
             'user' => $user,
             'is_you' => $isYourself,
-            'with_back' => $withBack,
+            'fromMembers' => $fromMembers,
             'cards' => $cards->findForUser($user),
         ]);
     }
