@@ -1,7 +1,7 @@
 {% extends 'layout.html.twig' %}
 
 {% block subcontent %}
-    {{ include('components/BackButton.html.twig', {href: user ? path('members.profile', {user: user.id}) : path('members')}) }}
+    <twig:TopTray :backHref="user ? path('members.profile', {user: user.id}) : path('members')" />
 
     <div>
         <h1 class="text-3xl font-bold">{{ user == null ? 'Nieuw Lid' : 'Accountinstellingen voor ' ~ user.username }}</h1>

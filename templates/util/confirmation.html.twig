@@ -3,7 +3,7 @@
 {% block content %}
 
 <div class="mx-auto mt-8 max-w-full sm:max-w-xl px-8 space-y-8">
-        {{ include('components/BackButton.html.twig', {href: back_action}) }}
+    <twig:TopTray :backHref="back_action" />
     <h1 class="text-center text-3xl font-bold">Weet je zeker dat je: {{ msg }}?</h1>
 
     <div class="grid grid-cols-2 gap-2 text-xl mt-16">

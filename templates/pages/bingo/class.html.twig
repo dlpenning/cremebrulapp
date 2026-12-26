@@ -3,10 +3,11 @@
 {#{% block title %}{{ bingoClass.name }} · Bingo{% endblock %}#}
 
 {% block subcontent %}
-    {{ include('components/BackButton.html.twig', {href: path('bingo')}) }}
+    <twig:TopTray :backHref="path('bingo')" :actions="[
+        {href: path('bingo.edit', {bingoClass: bingoClass.id}), icon: 'heroicons:pencil-square-16-solid', name: 'Bewerken'}
+    ]" />
     <div class="flex items-center justify-between gap-4">
         <h1 class="text-3xl font-bold min-w-0 break-words">{{ bingoClass.name }}</h1>
-        <a href="{{ path('bingo.edit', {bingoClass: bingoClass.id}) }}" class="text-blue-600 hover:underline font-medium shrink-0">Bewerken</a>
     </div>
     <p class="text-gray-500">Genereer jouw eigen bingokaart met 25 willekeurige vakjes. Je krijgt één vaste kaart per bingo.</p>
     <form method="post" action="{{ path('bingo.generate', {bingoClass: bingoClass.id}) }}">

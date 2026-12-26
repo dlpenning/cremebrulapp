@@ -4,7 +4,7 @@
 
     {% if not is_you or fromMembers %}
     <div class="mx-auto max-w-full sm:max-w-xl px-8 py-4">
-        {{ include('components/BackButton.html.twig', {href: path('members')}) }}
+        <twig:TopTray :backHref="path('members')" />
     </div>
     {% endif %}
 

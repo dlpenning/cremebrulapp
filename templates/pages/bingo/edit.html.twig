@@ -3,7 +3,9 @@
 {#{% block title %}{{ bingoClass.id ? 'Bingokaart bewerken' : 'Nieuwe Bingokaart' }} · Cremebrulapp{% endblock %}#}
 
 {% block subcontent %}
-    {{ include('components/BackButton.html.twig', {href: path('bingo')}) }}
+    <twig:TopTray :backHref="path('bingo.class', {bingoClass: bingoClass.id})" :actions="bingoClass.id ? [
+        {href: path('bingo.delete.confirm', {bingoClass: bingoClass.id}), icon: 'heroicons:trash-16-solid', name: 'Verwijder'}
+    ] : []" />
     <div data-controller="bingo-editor" data-action="input->bingo-editor#updateCount" class="space-y-8">
         <h1 class="text-3xl font-bold">{{ bingoClass.id ? 'Bingokaart bewerken' : 'Nieuwe Bingokaart' }}</h1>
         <p data-bingo-editor-target="notice" role="status" class="text-sm text-gray-500">Sla je wijzigingen op voordat je deze pagina verlaat.</p>
@@ -37,17 +39,12 @@
                 {% do form.options.setRendered %}
                 <button type="button" data-action="bingo-editor#add" class="w-full cursor-pointer border-2 border-amber-800 text-amber-800 hover:bg-amber-800 hover:text-amber-200 font-medium rounded-lg text-sm px-5 py-3 inline-flex items-center justify-center gap-2">
                     <twig:ux:icon name="heroicons:plus-16-solid" class="w-5 h-5" />
-                    Gebeurtenis toevoegen
+                    Vakje toevoegen
                 </button>
             </div>
 
             <button type="submit" class="w-full cursor-pointer text-amber-200 bg-amber-800 hover:bg-amber-700 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg text-sm px-5 py-4">Opslaan</button>
         {{ form_end(form) }}
 
-        {% if bingoClass.id %}
-            <a href="{{ path('bingo.delete.confirm', {bingoClass: bingoClass.id}) }}" class="w-full cursor-pointer border-2 border-amber-800 text-amber-800 hover:bg-amber-800 hover:text-amber-200 focus:ring-4 focus:outline-none focus:ring-amber-800/50 font-medium rounded-lg text-sm px-5 py-4 text-center inline-flex items-center justify-center gap-2">
-                Verwijder
-            </a>
-        {% endif %}
     </div>
 {% endblock %}
