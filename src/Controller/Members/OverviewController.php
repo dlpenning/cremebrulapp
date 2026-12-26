@@ -2,6 +2,7 @@
 
 namespace App\Controller\Members;
 
+use App\Entity\User;
 use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -15,7 +16,7 @@ final class OverviewController extends AbstractController
     {
 
         $members = $userRepository->findAll();
-
+        shuffle($members);
         return $this->render('pages/members/overview.html.twig', [
             'active' => 'members',
             'users' => $members,

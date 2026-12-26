@@ -2,7 +2,7 @@
 
 {% block content %}
 
-    {% if not is_you %}
+    {% if not is_you or with_back %}
     <div class="mx-auto max-w-full sm:max-w-xl px-8 py-4">
         {{ include('components/BackButton.html.twig', {href: path('members')}) }}
     </div>
