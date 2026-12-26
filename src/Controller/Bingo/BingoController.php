@@ -26,7 +26,7 @@ final class BingoController extends AbstractController
     public function index(BingoClassRepository $classes): Response
     {
         return $this->render('pages/bingo/overview.html.twig', [
-            'active' => 'bingo',
+            'active' => 'apps',
             'classes' => $classes->createQueryBuilder('b')->orderBy('LOWER(b.name)', 'ASC')->addOrderBy('b.id', 'ASC')->getQuery()->getResult(),
         ]);
     }
@@ -47,7 +47,7 @@ final class BingoController extends AbstractController
     public function confirmDelete(BingoClass $bingoClass): Response
     {
         $response = $this->render('util/confirmation.html.twig', [
-            'active' => 'bingo',
+            'active' => 'apps',
             'msg' => 'Bingokaart ' . $bingoClass->getName() . ' en alle gegenereerde kaarten wilt verwijderen',
             'action' => $this->generateUrl('bingo.delete', ['bingoClass' => $bingoClass->getId()]),
             'back_action' => $this->generateUrl('bingo.edit', ['bingoClass' => $bingoClass->getId()]),
@@ -84,7 +84,7 @@ final class BingoController extends AbstractController
         }
 
         return $this->render('pages/bingo/class.html.twig', [
-            'active' => 'bingo',
+            'active' => 'apps',
             'bingoClass' => $bingoClass,
             'players' => $cards->findRankedForClass($bingoClass),
         ]);
@@ -99,7 +99,7 @@ final class BingoController extends AbstractController
         }
 
         return $this->render('pages/bingo/card.html.twig', [
-            'active' => 'bingo',
+            'active' => 'apps',
             'bingoClass' => $bingoClass,
             'card' => $card,
             'ownCard' => $cards->findOneBy(['bingoClass' => $bingoClass, 'user' => $user]),
@@ -168,7 +168,7 @@ final class BingoController extends AbstractController
         }
 
         return $this->render('pages/bingo/edit.html.twig', [
-            'active' => 'bingo',
+            'active' => 'apps',
             'bingoClass' => $bingoClass,
             'form' => $form,
         ], new Response(status: $form->isSubmitted() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));

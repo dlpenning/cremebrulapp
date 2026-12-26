@@ -1,0 +1,10 @@
+{% extends 'layout.html.twig' %}
+
+{% block subcontent %}
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold">Apps</h1>
+        <p class="text-gray-600">Klik op een applicatie om naar het hoofdscherm van de applicatie te gaan.</p>
+    </div>
+
+    {{ include('pages/apps/_tiles.html.twig', {apps: apps, show_description: true}, with_context: false) }}
+{% endblock %}

@@ -32,12 +32,13 @@ class BingoCardRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    /** @return list<array{id: int, bingoCount: int, distanceToBingo: int, userId: int, firstname: string, lastname: string}> */
+    /** @return list<array{id: int, bingoCount: int, distanceToBingo: int, userId: int, firstname: string, lastname: string, profilePictureId: int|null}> */
     public function findRankedForClass(BingoClass $bingoClass, ?BingoCard $exclude = null): array
     {
         // Scalar results read the latest scores, including updates made through DBAL.
         $query = $this->createQueryBuilder('c')
             ->select('c.id AS id', 'c.bingoCount AS bingoCount', 'c.distanceToBingo AS distanceToBingo', 'u.id AS userId', 'u.firstname AS firstname', 'u.lastname AS lastname')
+            ->addSelect('IDENTITY(u.profilePicture) AS profilePictureId')
             ->innerJoin('c.user', 'u')
             ->andWhere('c.bingoClass = :class')
             ->setParameter('class', $bingoClass)

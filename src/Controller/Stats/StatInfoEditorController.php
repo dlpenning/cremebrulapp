@@ -28,7 +28,7 @@ final class StatInfoEditorController extends AbstractController
             return $this->redirectToRoute('stats');
         }
         return $this->render('pages/stats/edit.html.twig', [
-            'active' => 'stats',
+            'active' => 'apps',
             'form' => $form,
             'editing' => is_null($stat) ? null : $stat->getName(),
             'stat' => $stat,
@@ -39,7 +39,7 @@ final class StatInfoEditorController extends AbstractController
     public function confirmDelete(Statistic $stat): Response
     {
         $response = $this->render('util/confirmation.html.twig', [
-            'active' => 'stats',
+            'active' => 'apps',
             'msg' => 'Statistiek ' . $stat->getName() . ' wilt verwijderen',
             'action' => $this->generateUrl('stats.delete', ['stat' => $stat->getId()]),
             'back_action' => $this->generateUrl('stats.stat', ['stat' => $stat->getId()]),

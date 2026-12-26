@@ -92,7 +92,7 @@ final class AccountController extends AbstractController
         }
 
         return $this->render('pages/members/profile/account.html.twig', [
-            'active' => 'members',
+            'active' => $user !== null ? 'profile' : 'members',
             'user' => $user,
             'form' => $form,
         ]);

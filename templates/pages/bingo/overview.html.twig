@@ -1,6 +1,8 @@
 {% extends 'layout.html.twig' %}
 
 {% block subcontent %}
+    {{ include('components/BackButton.html.twig', {href: path('apps')}) }}
+
     <div class="flex flex-row justify-between items-center gap-4">
         <h1 class="text-3xl font-bold">Bingo</h1>
         <a href="{{ path('bingo.new') }}" class="text-blue-600 hover:underline font-medium text-right">Nieuwe Bingokaart</a>

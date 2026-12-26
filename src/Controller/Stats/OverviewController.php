@@ -16,6 +16,6 @@ final class OverviewController extends AbstractController
 
         $allStats = $statisticRepository->findAll();
 
-        return $this->render('pages/stats/overview.html.twig', ['active' => 'stats', 'stats' => $allStats, 'user' => $this->getUser()]);
+        return $this->render('pages/stats/overview.html.twig', ['active' => 'apps', 'stats' => $allStats, 'user' => $this->getUser()]);
     }
 }

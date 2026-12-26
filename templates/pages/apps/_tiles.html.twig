@@ -1,0 +1,13 @@
+<div class="grid grid-cols-2 gap-4">
+    {% for module in apps %}
+        <a href="{{ path(module.route) }}" class="group min-w-0 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3 hover:border-amber-800 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800">
+            <span class="inline-flex rounded-lg bg-amber-100 p-3 text-amber-800">
+                <twig:ux:icon name="{{ module.icon }}" class="h-6 w-6" />
+            </span>
+            <span class="block font-bold text-amber-800 break-words">{{ module.name }}</span>
+            {% if show_description|default(false) %}
+                <span class="block text-sm text-gray-600">{{ module.description }}</span>
+            {% endif %}
+        </a>
+    {% endfor %}
+</div>

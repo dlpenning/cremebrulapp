@@ -17,7 +17,7 @@ final class StatController extends AbstractController
     {
         return $this->render('pages/stats/stat.html.twig', [
             'stat' => $stat,
-            'active' => 'stats'
+            'active' => 'apps'
         ]);
     }
 

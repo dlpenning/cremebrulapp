@@ -2,15 +2,17 @@
 
 {% block content %}
 
+    {% if not is_you %}
     <div class="mx-auto max-w-full sm:max-w-xl px-8 py-4">
         {{ include('components/BackButton.html.twig', {href: path('members')}) }}
     </div>
+    {% endif %}
 
 
     <header class="w-full bg-amber-800 text-amber-200 p-8 space-y-8">
 
         <a href="#" class="block mx-auto w-fit">
-            <img class="aspect-square object-cover rounded-full h-48 ring-4 ring-amber-200" src="{{ path('service.user.pf', { user: user.id }) }}" alt="">
+            <img class="aspect-square object-cover rounded-full h-48 ring-4 ring-amber-200" src="{{ path('service.user.pf', {user: user.id, v: user.profilePicture ? user.profilePicture.id : 'default'}) }}" alt="">
         </a>
         <div class="text-center">
             <h1 class="font-semibold text-3xl">{{ user.firstname }} {{ user.lastname }}</h1>
@@ -19,7 +21,7 @@
 
         {% if is_you %}
             <div class="flex flex-wrap items-center justify-center gap-4">
-                <twig:Button href="{{ path('members.profile.account', {user: user.id}) }}" text="Edit your profile"/>
+                <twig:Button href="{{ path('members.profile.account', {user: user.id}) }}" text="Profiel bewerken"/>
                 <twig:Button href="{{ path('app_logout') }}" text="Uitloggen"/>
             </div>
         {% endif %}

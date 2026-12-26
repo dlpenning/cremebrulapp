@@ -18,8 +18,9 @@
                     <a class="self-center mr-4 text-sm text-amber-800 underline" href="{{ path('util') }}">Onderhoud</a>
                 {% endif %}
                 {% if app.user %}
-                    <a class="block py-2 group" href="{{ path('members.profile', {user: app.user.id}) }}">
-                        <img class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800 transition transition-all duration-75" src="{{ path('service.user.pf', { user: app.user.id }) }}" alt="">
+                    {% set profilePictureVersion = app.user.profilePicture ? app.user.profilePicture.id : 'default' %}
+                    <a class="block py-2 group" href="{{ path('members.profile', {user: app.user.id}) }}" aria-label="Mijn profiel">
+                        <img id="header-profile-picture-{{ app.user.id }}-{{ profilePictureVersion }}" data-turbo-permanent class="h-full aspect-square rounded-full group-hover:border-4 group-focus:border-4 border-amber-800 transition transition-all duration-75" src="{{ path('service.user.pf', {user: app.user.id, v: profilePictureVersion}) }}" alt="">
                     </a>
                 {% else %}
                     <a class="self-center text-sm text-amber-800 underline" href="{{ path('app_login') }}">Inloggen</a>
@@ -50,22 +51,22 @@
                 href: path('dashboard')
             },
             {
-                id: 'stats',
-                icon: 'heroicons:chart-bar-16-solid',
-                text: 'Statistiekies',
-                href: path('stats')
-            },
-            {
-                id: 'bingo',
+                id: 'apps',
                 icon: 'heroicons:squares-2x2-16-solid',
-                text: 'Bingo',
-                href: path('bingo')
+                text: 'Apps',
+                href: path('apps')
             },
             {
                 id: 'members',
-                icon: 'heroicons:user-16-solid',
+                icon: 'heroicons:users-16-solid',
                 text: 'Leden',
                 href: path('members')
+            },
+            {
+                id: 'profile',
+                icon: 'heroicons:user-16-solid',
+                text: 'Profiel',
+                href: app.user ? path('members.profile', {user: app.user.id}) : path('app_login')
             }
         ],
         active: active

@@ -10,7 +10,7 @@
         {% for user in users %}
             <a href="{{ path('members.profile', {user: user.id}) }}" class="flex items-center p-4 hover:shadow-lg hover:outline outline-gray-200">
                 <div class="shrink-0">
-                    <img class="w-10 h-10 rounded-full" src="{{ path('service.user.pf', { user: user.id }) }}" alt="Profile Picture">
+                    <img class="w-10 h-10 rounded-full" src="{{ path('service.user.pf', {user: user.id, v: user.profilePicture ? user.profilePicture.id : 'default'}) }}" alt="Profile Picture">
                 </div>
                 <div class="flex-1 min-w-0 ms-4">
                     <p class="text-md font-semibold text-gray-900 truncate dark:text-white">

@@ -1,23 +1,24 @@
-{% extends 'app.html.twig' %}
+{% extends 'layout.html.twig' %}
 
-{% block content %}
+{% block subcontent %}
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold">Hoi {{ user.firstname }}!</h1>
+        <p class="text-gray-600">Vouw een bak! Als je wilt. Hoeft niet.</p>
+    </div>
 
-    <section class="mx-auto mt-8 max-w-full sm:max-w-xl px-8 space-y-4" aria-labelledby="dashboard-bingo-title">
-        <h2 id="dashboard-bingo-title" class="text-xl font-bold">Bingo Kaarten</h2>
-        {{ include('pages/bingo/_cards.html.twig', {cards: cards, is_you: true}, with_context: false) }}
+    <section class="space-y-4" aria-labelledby="dashboard-apps-title">
+        <div class="flex items-center justify-between gap-4">
+            <h2 id="dashboard-apps-title" class="text-xl font-bold">Snel naar</h2>
+            <a href="{{ path('apps') }}" class="text-sm font-semibold text-amber-800 hover:underline">Alle apps</a>
+        </div>
+        {{ include('pages/apps/_tiles.html.twig', {apps: apps}, with_context: false) }}
     </section>
 
-{#    #}{# Name display section #}
-{#    <section class="p-2 space-y-4">#}
-{#        <div class="p-4 rounded-xl bg-amber-800 text-amber-200 drop-shadow-[0_0px_10px_rgba(0,0,0,0.50)]">#}
-{#            <div class="w-32 mx-auto">#}
-{#                <img src="{{ asset('img/creme.png') }}" alt="">#}
-{#            </div>#}
-{#            <h1 class="font-medium tracking-tighter text-5xl text-center">Welkom, Daan</h1>#}
-{#        </div>#}
-{#    </section>#}
-
-{#    #}{# Separator #}
-{#    <div class="h-4"></div>#}
-
+    <section class="space-y-4" aria-labelledby="dashboard-bingo-title">
+        <div class="flex items-center justify-between gap-4">
+            <h2 id="dashboard-bingo-title" class="text-xl font-bold">Bingo Kaarten</h2>
+            <a href="{{ path('bingo') }}" class="text-sm font-semibold text-amber-800 hover:underline">Bekijk alles</a>
+        </div>
+        {{ include('pages/bingo/_cards.html.twig', {cards: cards, is_you: true}, with_context: false) }}
+    </section>
 {% endblock %}

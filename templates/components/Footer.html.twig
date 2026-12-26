@@ -1,16 +1,16 @@
 <footer {{ attributes }} class="h-16 w-full mt-8">
     <div class="fixed bottom-0 h-16 w-full border-t-1 border-gray-200 bg-white">
-        <div class="mx-auto max-w-full sm:max-w-lg h-full">
+        <nav class="mx-auto max-w-full sm:max-w-lg h-full" aria-label="Hoofdnavigatie">
             <div class="flex flex-row h-full">
                 {% for item in items  %}
-                    <a href="{{ item.href }}" class="flex-1 flex flex-col justify-center h-full gap-1 group p-1
+                    <a href="{{ item.href }}" {% if item.id == active %}aria-current="page"{% endif %} class="flex-1 flex flex-col items-center justify-center h-full gap-1 group p-1 focus-visible:outline-2 focus-visible:outline-amber-800
                             {{ item.id == active ? 'bg-amber-800 text-amber-200 hover:bg-amber-700' : 'hover:bg-gray-50 text-gray-700 hover:text-amber-800' }}
                         ">
-                        <twig:ux:icon name="{{ item.icon }}" class=" {{ item.id == active ? 'text-amber-200' : 'text-gray-500 group-hover:text-amber-800' }}  "/>
+                        <twig:ux:icon name="{{ item.icon }}" class="h-5 w-5 {{ item.id == active ? 'text-amber-200' : 'text-gray-500 group-hover:text-amber-800' }}" />
                         <span class="text-center tracking-tight font-semibold text-sm">{{ item.text }}</span>
                     </a>
                 {% endfor %}
             </div>
-        </div>
+        </nav>
     </div>
 </footer>

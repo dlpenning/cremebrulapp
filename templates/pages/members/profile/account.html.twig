@@ -23,7 +23,7 @@
 
             <div data-controller="profile-picture" data-action="turbo:before-cache@document->profile-picture#reset" class="space-y-4">
                 <img
-                    src="{{ user ? path('service.user.pf', {user: user.id}) : asset('img/default_user.jpg') }}"
+                    src="{{ user ? path('service.user.pf', {user: user.id, v: user.profilePicture ? user.profilePicture.id : 'default'}) : asset('img/default_user.jpg') }}"
                     alt="Profielfoto"
                     class="h-32 w-32 rounded-full object-cover ring-4 ring-amber-200"
                     data-profile-picture-target="preview"
@@ -38,8 +38,7 @@
                         'aria-describedby': form.profilePicture.vars.id ~ '_help'
                     }}) }}
                     <p id="{{ form.profilePicture.vars.id }}_help" class="mt-2 text-sm text-gray-500">
-                        JPG, PNG, GIF of WebP, maximaal 5 MB per foto. Je hebt 20 MB opslagruimte voor alle profielfoto’s die je uploadt en kunt maximaal 5 keer per uur uploaden.
-                        Ongebruikte profielfoto’s worden automatisch opgeruimd. Je profielfoto is alleen zichtbaar voor ingelogde leden.
+                        JPG, PNG, GIF of WebP, maximaal 5 MB per foto.
                     </p>
                     <div class="mt-2 text-red-600">{{ form_errors(form.profilePicture) }}</div>
                 </div>

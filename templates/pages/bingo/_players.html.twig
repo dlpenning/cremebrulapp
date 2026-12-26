@@ -1,7 +1,7 @@
 <div class="divide-y divide-gray-200">
     {% for player in players %}
         <a href="{{ path('bingo.card', {card: player.id}) }}" class="flex items-center gap-3 p-4 hover:shadow-lg hover:outline outline-gray-200">
-            <img class="w-10 h-10 rounded-full shrink-0" src="{{ path('service.user.pf', {user: player.userId}) }}" alt="">
+            <img class="w-10 h-10 rounded-full shrink-0" src="{{ path('service.user.pf', {user: player.userId, v: player.profilePictureId ?? 'default'}) }}" alt="">
             <div class="flex-1 min-w-0">
                 <p class="font-semibold text-gray-900 break-words">
                     {{ player.firstname }} {{ player.lastname }}
